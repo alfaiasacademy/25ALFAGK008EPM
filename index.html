@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALFA IAS ACADEMY - Self-Evaluation Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+            /* Anti-copy protection via CSS */
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        /* Custom Scrollbar for Jump Grid */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .gradient-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e1b4b 100%);
+        }
+
+        .gold-border {
+            border-color: #d97706;
+        }
+        
+        .option-card {
+            transition: all 0.2s ease-in-out;
+        }
+        
+        .option-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between select-none relative pb-24" oncontextmenu="return false;" oncopy="return false;" oncut="return false;" onpaste="return false;">
+
+    <!-- Header Section -->
+    <header class="gradient-header text-white shadow-xl border-b-4 border-amber-500 sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 py-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="text-center sm:text-left">
+                <div class="flex items-center justify-center sm:justify-start gap-2">
+                    <span class="bg-amber-500 text-slate-900 font-extrabold text-xs px-2 py-0.5 rounded tracking-wider uppercase">Official</span>
+                    <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-amber-400 drop-shadow">ALFA IAS ACADEMY</h1>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-300 font-medium mt-1">Multiple Choice Questions Self-Evaluation Test</p>
+                <div class="mt-2 inline-block bg-slate-800/80 backdrop-blur border border-amber-500/30 px-3 py-1 rounded-full">
+                    <h2 class="text-xs sm:text-sm font-semibold text-amber-200 flex items-center gap-2">
+                        <i class="fa-solid font-mono text-amber-400"></i> General Knowledge <span class="bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded text-xs">[Code-25ALFAGK008E QUIZ]</span>
+                    </h2>
+                </div>
+            </div>
+
+            <!-- Stats & Question Navigator Trigger -->
+            <div class="flex items-center gap-3">
+                <div class="bg-slate-800/80 border border-slate-700 px-3 py-1.5 rounded-lg text-right">
+                    <span class="text-xs text-slate-400 block font-medium">Score Card</span>
+                    <div class="text-sm font-bold text-amber-400">
+                        <span id="score-counter" class="text-emerald-400">0</span> / <span id="attempted-counter" class="text-blue-400">0</span> <span class="text-xs text-slate-400 font-normal">(Answered)</span>
+                    </div>
+                </div>
+                <button onclick="toggleGridModal()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3 py-2 rounded-lg text-sm shadow transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-th-large"></i>
+                    <span class="hidden sm:inline">Questions</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-800 h-2">
+            <div id="progress-bar" class="bg-gradient-to-r from-amber-500 to-emerald-400 h-2 transition-all duration-300 w-1/100"></div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-4xl mx-auto px-4 py-6 w-full flex-grow">
+        
+        <!-- Status & Meta Bar -->
+        <div class="flex justify-between items-center mb-4 bg-white p-3 rounded-xl shadow-sm border border-slate-200">
+            <div class="flex items-center gap-2">
+                <span class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                    Question <span id="current-q-num">1</span> of 100
+                </span>
+                <span id="status-badge" class="hidden text-xs font-bold px-2.5 py-1 rounded-full"></span>
+            </div>
+            
+            <div class="flex items-center gap-2">
+                <button onclick="resetCurrentQuestion()" class="text-slate-500 hover:text-slate-700 text-xs font-medium px-2 py-1 rounded hover:bg-slate-100 transition" title="Clear response for this question">
+                    <i class="fa-solid fa-rotate-right mr-1"></i>Reset Selection
+                </button>
+            </div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 sm:p-8 mb-6 relative overflow-hidden">
+            <!-- Question Text -->
+            <div class="mb-6">
+                <h3 id="question-text" class="text-base sm:text-lg font-semibold text-slate-800 leading-relaxed whitespace-pre-line">
+                    <!-- Loaded dynamically -->
+                </h3>
+            </div>
+
+            <!-- Options Form -->
+            <div id="options-container" class="space-y-3">
+                <!-- Loaded dynamically -->
+            </div>
+
+            <!-- Revealed Answer Section (Initially Hidden) -->
+            <div id="answer-box" class="hidden mt-6 p-4 sm:p-5 rounded-xl border transition-all duration-300">
+                <div class="flex items-start gap-3">
+                    <div id="answer-icon" class="text-xl sm:text-2xl mt-0.5"></div>
+                    <div class="flex-grow">
+                        <h4 id="answer-heading" class="font-bold text-sm sm:text-base uppercase tracking-wide"></h4>
+                        <p id="answer-detail" class="text-xs sm:text-sm mt-1 font-medium text-slate-700"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Fixed Navigation Footer -->
+    <footer class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t border-slate-200 py-3 px-4 z-20 shadow-lg">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <!-- Previous Button (Bottom-Left) -->
+            <button id="prev-btn" onclick="prevQuestion()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed px-5 py-2.5 rounded-xl font-bold text-sm sm:text-base flex items-center gap-2 transition border border-slate-300">
+                <i class="fa-solid fa-arrow-left"></i> Previous
+            </button>
+
+            <!-- Counter Indicator in Navigation -->
+            <div class="text-xs font-bold text-slate-500 hidden sm:block">
+                ALFA IAS ACADEMY Test Series
+            </div>
+
+            <!-- Next Button (Bottom-Right) -->
+            <button id="next-btn" onclick="nextQuestion()" class="bg-blue-600 hover:bg-blue-700 text-white disabled:opacity-40 disabled:cursor-not-allowed px-6 py-2.5 rounded-xl font-bold text-sm sm:text-base flex items-center gap-2 transition shadow-md">
+                Next <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Question Jump Modal -->
+    <div id="grid-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="p-4 border-b border-slate-200 flex justify-between items-center bg-slate-50">
+                <div>
+                    <h3 class="font-bold text-slate-800 text-base">Question Palette</h3>
+                    <p class="text-xs text-slate-500">Jump directly to any of the 100 questions</p>
+                </div>
+                <button onclick="toggleGridModal()" class="text-slate-400 hover:text-slate-600 p-2 rounded-lg hover:bg-slate-200 transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            
+            <div class="p-4 overflow-y-auto flex-grow">
+                <div class="grid grid-cols-5 sm:grid-cols-10 gap-2" id="grid-buttons-container">
+                    <!-- Generated Dynamically -->
+                </div>
+            </div>
+
+            <div class="p-3 border-t border-slate-200 bg-slate-50 flex flex-wrap justify-between items-center text-xs text-slate-600 gap-2">
+                <div class="flex items-center gap-3">
+                    <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block border border-slate-300"></span> Unattempted</span>
+                    <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Correct</span>
+                    <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Incorrect</span>
+                </div>
+                <button onclick="clearAllAnswers()" class="text-rose-600 hover:text-rose-800 font-bold text-xs underline">Reset All Responses</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Disable Text Selection and Copy Operations
+        document.addEventListener('contextmenu', event => event.preventDefault());
+        document.addEventListener('keydown', event => {
+            if (event.ctrlKey && (event.key === 'c' || event.key === 'u' || event.key === 's' || event.key === 'a' || event.key === 'p')) {
+                event.preventDefault();
+            }
+        });
+
+        // 100 Questions Data Bank
+        const questions = [
+            {
+                id: 1,
+                question: "1. Consider the following statements with regard to the Adivasi Mahila Sashaktikaran Yojana (AMSY) and find out the correct answer.\n1. It is an exclusive scheme for the economic development of scheduled tribes women\n2. A maximum interest rate of 6 percent per annum is charged from them for the loan.",
+                options: {
+                    A: "(A) 1 only",
+                    B: "(B) 2 only",
+                    C: "(C) Both 1 and 2 are true",
+                    D: "(D) Both 1 and 2 are false"
+                },
+                ans: "A"
+            },
+            {
+                id: 2,
+                question: "2. When did the Protection of Children from Sexual Offences Act come into force?",
+                options: {
+                    A: "(A) 2006",
+                    B: "(B) 2008",
+                    C: "(C) 2010",
+                    D: "(D) 2012"
+                },
+                ans: "D"
+            },
+            {
+                id: 3,
+                question: "3. Match List I with List II :\nList I (Organisations)\n(a) International Atomic Energy Agency\n(b) United Nations High Commissioner for Refugees\n(c) World Food Programme\n(d) International Monetary Fund\nList II (Head Quarters)\n1. Rome\n2. Paris\n3. Vienna\n4. Geneva\n5. Washington\n        a b c d",
+                options: {
+                    A: "(A) 3 4 1 5",
+                    B: "(B) 3 4 2 5",
+                    C: "(C) 2 1 3 4",
+                    D: "(D) 1 5 3 4"
+                },
+                ans: "A"
+            },
+            {
+                id: 4,
+                question: "4. Which one of the following pairs is not correctly matched?",
+                options: {
+                    A: "(A) Aga Khan Palace - Meerut",
+                    B: "(B) Akal Takht - Amritsar",
+                    C: "(C) Adam's Bridge - Sand banks between India and Srilanka",
+                    D: "(D) Amarnath - Cave Temple"
+                },
+                ans: "A"
+            },
+            {
+                id: 5,
+                question: "5. Match:\nList I\n(a) The President\n(b) The Chief Minister\n(c) Supreme Court\n(d) National symbol\nList II\n1. First Citizen of India\n2. Appointed by the Governor\n3. Guardian of our constitution\n4. Unique Identification\n        a b c d",
+                options: {
+                    A: "(A) 1 2 3 4",
+                    B: "(B) 1 4 3 2",
+                    C: "(C) 3 2 4 1",
+                    D: "(D) 2 1 4 3"
+                },
+                ans: "A"
+            },
+            {
+                id: 6,
+                question: "6. Vote Verifier Paper Audit Trail (VVPAT) was first introduced in",
+                options: {
+                    A: "(A) Alandur Constituency Assembly Election",
+                    B: "(B) Nagaland Assembly Election",
+                    C: "(C) West Bengal Assembly Election",
+                    D: "(D) Maharashtra Assembly Election"
+                },
+                ans: "D"
+            },
+            {
+                id: 7,
+                question: "7. Recognised official languages of India",
+                options: {
+                    A: "(A) 25",
+                    B: "(B) 23",
+                    C: "(C) 22",
+                    D: "(D) 27"
+                },
+                ans: "C"
+            },
+            {
+                id: 8,
+                question: "8. Consider the following statements:\nAssertion (A) The Supreme Court of India directed the Election commission to introduce a button providing for None Of The Above (NOTA) in Electronic Voting Machine.\nReason (R) : It invalidates Rule No. 49(O) of the conduct of Elections Rules 1961.",
+                options: {
+                    A: "(A) Both (A) and (R) are true and (R) is the correct explanation of (A)",
+                    B: "(B) Both (A) and (R) are true. But (R) is not the correct explanation of (A)",
+                    C: "(C) (A) is true but (R) is false",
+                    D: "(D) (A) is false but (R) is true"
+                },
+                ans: "C"
+            },
+            {
+                id: 9,
+                question: "9. In which one of the following case the supreme court of India laid down that the government employees do not have either a fundamental or statutory or equitable, moral right to strike, whatever the cause, just or unjust?",
+                options: {
+                    A: "(A) A.T.K. Rangarajan Vs Government of Tamil Nadu and others",
+                    B: "(B) T.K.S. Elangovan Vs Government of Tamil Nadu and others",
+                    C: "(C) M.K. Stalin Vs Government of Tamil Nadu and others",
+                    D: "(D) Tamil Nadu Government Employee's Union Vs Government of Tamil Nadu and others"
+                },
+                ans: "A"
+            },
+            {
+                id: 10,
+                question: "10. Who is chosen for the 21st Rajiv Gandhi National Sadbhavna Award?",
+                options: {
+                    A: "(A) Habiba Sarabi",
+                    B: "(B) Ustad Amjad Ali Khan",
+                    C: "(C) Haraprasad Das",
+                    D: "(D) Vikas Kumar Jha"
+                },
+                ans: "B"
+            },
+            {
+                id: 11,
+                question: "11. Who is the author of the book \"Sea of Poppies\"?",
+                options: {
+                    A: "(A) Amitav Ghosh",
+                    B: "(B) Surjit Patar",
+                    C: "(C) Akash Singh",
+                    D: "(D) Sharad Chandra Sinha"
+                },
+                ans: "A"
+            },
+            {
+                id: 12,
+                question: "12. Indian National Calendar was adopted from",
+                options: {
+                    A: "(A) 22nd March 1957",
+                    B: "(B) 26th January 1956",
+                    C: "(C) 22nd March 1950",
+                    D: "(D) 26th January 1952"
+                },
+                ans: "A"
+            },
+            {
+                id: 13,
+                question: "13. Find the range of first 10 prime numbers",
+                options: {
+                    A: "(A) 28",
+                    B: "(B) 26",
+                    C: "(C) 29",
+                    D: "(D) 27"
+                },
+                ans: "D"
+            },
+            {
+                id: 14,
+                question: "14. Find the amount of Rs.1,400 invested at Simple Interest of 14% during the period from 5th Feb. 1994 to 19th April 1994.",
+                options: {
+                    A: "(A) Rs. 1,539",
+                    B: "(B) Rs. 1,437",
+                    C: "(C) Rs. 1,439.20",
+                    D: "(D) Rs. 1,469.20"
+                },
+                ans: "C"
+            },
+            {
+                id: 15,
+                question: "15. The number of cars that reach a city doubles every hour. If there were 30 cars present initially, the number of cars at the end of 7 hours is",
+                options: {
+                    A: "(A) 3480",
+                    B: "(B) 3200",
+                    C: "(C) 3840",
+                    D: "(D) 3600"
+                },
+                ans: "C"
+            },
+            {
+                id: 16,
+                question: "16. D, C, B, A have a certain sum of money each in the ratio of 3:3:5:7 respectively. Suppose D gives 10% of what he has to C and B gives 10% of what he has to A. Then find the new ratio of D:C:B:A",
+                options: {
+                    A: "(A) 9 : 11 : 15 : 25",
+                    B: "(B) 11 : 12 : 10 : 14",
+                    C: "(C) 10 : 10 : 12 : 13",
+                    D: "(D) 9 : 12 : 13 : 14"
+                },
+                ans: "A"
+            },
+            {
+                id: 17,
+                question: "17. CD : GH :: LM : ______ ?",
+                options: {
+                    A: "(A) DC",
+                    B: "(B) HG",
+                    C: "(C) ML",
+                    D: "(D) AB"
+                },
+                ans: "D"
+            },
+            {
+                id: 18,
+                question: "18. The square ratio of 3 : 4 is",
+                options: {
+                    A: "(A) √3:2",
+                    B: "(B) 4:3",
+                    C: "(C) 9:16",
+                    D: "(D) None of these"
+                },
+                ans: "C"
+            },
+            {
+                id: 19,
+                question: "19. A box contains certain number of Rs.10 coins. Rs.5 coins is twice the number of Rs.10 coins and Rs.2 coins is twice the number of Rs.5 coins. If the value of the contents of the box is Rs.560, the total number of coins is",
+                options: {
+                    A: "(A) 130",
+                    B: "(B) 112",
+                    C: "(C) 126",
+                    D: "(D) 140"
+                },
+                ans: "D"
+            },
+            {
+                id: 20,
+                question: "20. Two pipes can fill a water tank separately by 12 minutes and 20 minutes. A waste pipe can drain off in 30 gallons/min. If all the three pipes are open the tank fills in 30 minutes, then the capacity of water tank is",
+                options: {
+                    A: "(A) 300 gallons",
+                    B: "(B) 400 gallons",
+                    C: "(C) 500 gallons",
+                    D: "(D) 600 gallons"
+                },
+                ans: "A"
+            },
+            {
+                id: 21,
+                question: "21. Who introduced the Mughal land revenue system in the Deccan ?",
+                options: {
+                    A: "(A) Mahabat Khan",
+                    B: "(B) Mirza Raja Jaisingh",
+                    C: "(C) Diler Khan",
+                    D: "(D) Murshid Kuli Khan"
+                },
+                ans: "D"
+            },
+            {
+                id: 22,
+                question: "22. Which one of the following according to Bernier was the owner of land in India ?",
+                options: {
+                    A: "(A) The Zamindar",
+                    B: "(B) The King",
+                    C: "(C) The Khud Kashta",
+                    D: "(D) The Village Community"
+                },
+                ans: "B"
+            },
+            {
+                id: 23,
+                question: "23. Haidar Ali established his authority over the State of Mysore in—",
+                options: {
+                    A: "(A) 1755",
+                    B: "(B) 1761",
+                    C: "(C) 1764",
+                    D: "(D) 1766"
+                },
+                ans: "B"
+            },
+            {
+                id: 24,
+                question: "24. In 1751 the Nawab of Bengal ceded Orissa to—",
+                options: {
+                    A: "(A) The English East India Company",
+                    B: "(B) The Nawab of Avadh",
+                    C: "(C) The Marathas",
+                    D: "(D) The Afghans"
+                },
+                ans: "C"
+            },
+            {
+                id: 25,
+                question: "25. This Vedic God was 'a breaker of the forts' and also a 'war god'",
+                options: {
+                    A: "(A) Indra",
+                    B: "(B) Yama",
+                    C: "(C) Marut",
+                    D: "(D) Varuna"
+                },
+                ans: "A"
+            },
+            {
+                id: 26,
+                question: "26. The Harappan or Indus Valley Civilisation flourished during the ____ age.",
+                options: {
+                    A: "(A) Megalithic",
+                    B: "(B) Paleolithic",
+                    C: "(C) Neolithic",
+                    D: "(D) Chalcolithic"
+                },
+                ans: "D"
+            },
+            {
+                id: 27,
+                question: "27. The first metal to be extensively used by the people in India was",
+                options: {
+                    A: "(A) Bronze",
+                    B: "(B) Copper",
+                    C: "(C) Iron",
+                    D: "(D) Tin"
+                },
+                ans: "B"
+            },
+            {
+                id: 28,
+                question: "28. Which tribal group is related with Zeliangrong movement which was active in Manipur, Assam and Nagaland ?",
+                options: {
+                    A: "(A) Khond tribes",
+                    B: "(B) Naga tribes",
+                    C: "(C) Chuar tribes",
+                    D: "(D) Bhil tribes"
+                },
+                ans: "B"
+            },
+            {
+                id: 29,
+                question: "29. Of the following scholars who was the first to discover the traces of the Harappan Civilisation?",
+                options: {
+                    A: "(A) Sir John Marshall",
+                    B: "(B) RD Banerji",
+                    C: "(C) A Cunningham",
+                    D: "(D) Daya Ram Sahani"
+                },
+                ans: "D"
+            },
+            {
+                id: 30,
+                question: "30. The Harappan Civilisation achieved far greater advancement than Sumerian, Mesopotamians, etc. on account of its",
+                options: {
+                    A: "(A) town planning",
+                    B: "(B) metal working",
+                    C: "(C) weights and measures",
+                    D: "(D) seals and figures"
+                },
+                ans: "A"
+            },
+            {
+                id: 31,
+                question: "31. The town planning in the Harappan Civilisation was inspired by a regard for",
+                options: {
+                    A: "(A) beauty and utility",
+                    B: "(B) uniformity",
+                    C: "(C) sanitation and public health",
+                    D: "(D) demographic factor"
+                },
+                ans: "C"
+            },
+            {
+                id: 32,
+                question: "32. The Indus or Harappan Civilisation is distinguished from the other contemporary civilisations by its",
+                options: {
+                    A: "(A) town planning",
+                    B: "(B) underground drainage system",
+                    C: "(C) uniformity of weights and measures",
+                    D: "(D) large agricultural surplus"
+                },
+                ans: "B"
+            },
+            {
+                id: 33,
+                question: "33. Match List-I with List-II and select the correct answer by using the codes given below—\nList-I (Indus Valley Site)\n(a) Ropar\n(b) Alamgirpur\n(c) Kalibangan\n(d) Dholavira\nList-II (State of India)\n1. Uttar Pradesh\n2. Punjab\n3. Gujarat\n4. Rajasthan\nCodes : a b c d",
+                options: {
+                    A: "(A) 1 2 3 4",
+                    B: "(B) 2 1 4 3",
+                    C: "(C) 3 4 1 2",
+                    D: "(D) 4 3 2 1"
+                },
+                ans: "B"
+            },
+            {
+                id: 34,
+                question: "34. Statement I : The Permanent Zamindari Settlement of land created a new class of landlords.\nStatement II : The new class of landlords became strong political allies of the British and were interested in the continuance of British dominion.\nWhich of the above statements are correct ?",
+                options: {
+                    A: "(A) I only correct",
+                    B: "(B) II only correct",
+                    C: "(C) Both are correct",
+                    D: "(D) Both are not correct"
+                },
+                ans: "A"
+            },
+            {
+                id: 35,
+                question: "35. Where is Aghil Pass located?",
+                options: {
+                    A: "(A) Nepal Himalayas",
+                    B: "(B) Sikkim Himalayas",
+                    C: "(C) Eastern Himalayas",
+                    D: "(D) Trans Himalayas"
+                },
+                ans: "D"
+            },
+            {
+                id: 36,
+                question: "36. Which one of the following works of Amir Khusrau deals with the military expeditions of Alauddin Khalji ?",
+                options: {
+                    A: "(A) Nuh Siphar",
+                    B: "(B) Khajain-ul-Futuh",
+                    C: "(C) Miftah-ul-Futuh",
+                    D: "(D) Quairanus Sadain"
+                },
+                ans: "B"
+            },
+            {
+                id: 37,
+                question: "37. Given below are two statements labelled as Assertion (A) and Reason (R)—\nAssertion (A) : Bahlol’s theory was ‘Kingship is kinship’.\nReason (R) : Bahlol respected Afghan tribal sentiments.\nIn the context of the above statements, which one of the following is correct ?",
+                options: {
+                    A: "(A) Both (A) and (R) are true and (R) is the correct explanation of (A)",
+                    B: "(B) Both (A) and (R) are true, but (R) is not the correct explanation of (A)",
+                    C: "(C) (A) is true, but (R) is false",
+                    D: "(D) (R) is true, but (A) is false"
+                },
+                ans: "A"
+            },
+            {
+                id: 38,
+                question: "38. What was the religion of the king Krishnadeva Raya ?",
+                options: {
+                    A: "(A) Vaishnavism",
+                    B: "(B) Shaivism",
+                    C: "(C) Jainism",
+                    D: "(D) Buddhism"
+                },
+                ans: "A"
+            },
+            {
+                id: 39,
+                question: "39. In which capacity thousands of women were employed in the empire of Vijayanagar ?",
+                options: {
+                    A: "(A) Accountants",
+                    B: "(B) Royal bodyguards",
+                    C: "(C) Palace guards",
+                    D: "(D) All of the above"
+                },
+                ans: "D"
+            },
+            {
+                id: 40,
+                question: "40. Select the correct chronological order of following reformers of the medieval Bhakti movements by using code given below—\n1. Namdeva\n2. Vallabhacharya\n3. Ramananda\n4. Kabir",
+                options: {
+                    A: "(A) 1, 2, 3, 4",
+                    B: "(B) 2, 3, 4, 1",
+                    C: "(C) 3, 4, 1, 2",
+                    D: "(D) 4, 1, 2, 3"
+                },
+                ans: "C"
+            },
+            {
+                id: 41,
+                question: "41. If the radius of a circle is increased by 25% then its area is increased by",
+                options: {
+                    A: "(A) 50%",
+                    B: "(B) 25%",
+                    C: "(C) 56.25%",
+                    D: "(D) 46.25%"
+                },
+                ans: "C"
+            },
+            {
+                id: 42,
+                question: "42. If 3 men can complete a work in 12 days, how many men are needed to complete the same work in 4 days?",
+                options: {
+                    A: "(A) 6 men",
+                    B: "(B) 8 men",
+                    C: "(C) 9 men",
+                    D: "(D) 12 men"
+                },
+                ans: "B"
+            },
+            {
+                id: 43,
+                question: "43. A takes 10 hours to finish a task and B takes 15 hours. If they work together for 2 hours, how much of the work is completed?",
+                options: {
+                    A: "(A) 1/5",
+                    B: "(B) 1/4",
+                    C: "(C) 1/3",
+                    D: "(D) 2/5"
+                },
+                ans: "D"
+            },
+            {
+                id: 44,
+                question: "44. The sum of all two digit numbers divisible by 5 is",
+                options: {
+                    A: "(A) 1035",
+                    B: "(B) 1245",
+                    C: "(C) 1230",
+                    D: "(D) 945"
+                },
+                ans: "D"
+            },
+            {
+                id: 45,
+                question: "45. Find the highest common factor of 36 and 84.",
+                options: {
+                    A: "(A) 4",
+                    B: "(B) 6",
+                    C: "(C) 12",
+                    D: "(D) 18"
+                },
+                ans: "C"
+            },
+            {
+                id: 46,
+                question: "46. Three numbers are in the ratio 1 : 2 : 3 and their H.C.F. is 12. The numbers are :",
+                options: {
+                    A: "(A) 4, 8, 12",
+                    B: "(B) 5, 10, 15",
+                    C: "(C) 10, 20, 30",
+                    D: "(D) 12, 24, 36"
+                },
+                ans: "D"
+            },
+            {
+                id: 47,
+                question: "47. How many pieces of 85 cm length can be cut out from a rod 42.5 meters long ?",
+                options: {
+                    A: "(A) 30",
+                    B: "(B) 40",
+                    C: "(C) 60",
+                    D: "(D) 50"
+                },
+                ans: "D"
+            },
+            {
+                id: 48,
+                question: "48. A man plants 15376 mango trees in his garden and arrange them so that there are as many rows as there are mango trees in each row. The number of rows is :",
+                options: {
+                    A: "(A) 124",
+                    B: "(B) 126",
+                    C: "(C) 134",
+                    D: "(D) 144"
+                },
+                ans: "A"
+            },
+            {
+                id: 49,
+                question: "49. The average of first five multiples of 3 is :",
+                options: {
+                    A: "(A) 3",
+                    B: "(B) 9",
+                    C: "(C) 12",
+                    D: "(D) 15"
+                },
+                ans: "B"
+            },
+            {
+                id: 50,
+                question: "50. If 50 is subtracted from two-third of a number, the result is equal to sum of 40 and one-fourth of that number. What is the number ?",
+                options: {
+                    A: "(A) 174",
+                    B: "(B) 216",
+                    C: "(C) 246",
+                    D: "(D) 336"
+                },
+                ans: "B"
+            },
+            {
+                id: 51,
+                question: "51. Which of the following amendments requires a simple majority of the Parliament?",
+                options: {
+                    A: "(A) Amendments affecting the federal structure",
+                    B: "(B) Amendments by a special majority",
+                    C: "(C) Amendments that do not affect the Constitution's federal structure",
+                    D: "(D) Amendments affecting the powers of the President"
+                },
+                ans: "C"
+            },
+            {
+                id: 52,
+                question: "52. Which body has the authority to initiate a constitutional amendment?",
+                options: {
+                    A: "(A) Lok Sabha",
+                    B: "(B) Rajya Sabha",
+                    C: "(C) Both Lok Sabha and Rajya Sabha",
+                    D: "(D) The President"
+                },
+                ans: "C"
+            },
+            {
+                id: 53,
+                question: "53. What majority is required for an amendment under Article 368 that affects the federal structure?",
+                options: {
+                    A: "(A) Simple majority",
+                    B: "(B) Special majority of the Parliament and ratification by half of the states",
+                    C: "(C) Special majority of the Rajya Sabha only",
+                    D: "(D) Majority of the state legislatures"
+                },
+                ans: "B"
+            },
+            {
+                id: 54,
+                question: "54. Which of the following is a source of revenue for local bodies?",
+                options: {
+                    A: "(A) Grants from the central government",
+                    B: "(B) Property tax",
+                    C: "(C) User charges",
+                    D: "(D) All of the above"
+                },
+                ans: "D"
+            },
+            {
+                id: 55,
+                question: "55. The Chairperson of a Panchayat Samiti is elected by whom?",
+                options: {
+                    A: "(A) Members of the Gram Panchayat",
+                    B: "(B) Zilla Panchayat",
+                    C: "(C) Elected members of the Panchayat Samiti",
+                    D: "(D) State Government"
+                },
+                ans: "C"
+            },
+            {
+                id: 56,
+                question: "56. Which act governs the elections for the Panchayati Raj institutions?",
+                options: {
+                    A: "(A) The Representation of the People Act",
+                    B: "(B) The Panchayati Raj Act",
+                    C: "(C) The Municipalities Act",
+                    D: "(D) The Election Commission Act"
+                },
+                ans: "A"
+            },
+            {
+                id: 57,
+                question: "57. What is the term used for the rural local self-government in India?",
+                options: {
+                    A: "(A) Municipality",
+                    B: "(B) Panchayat",
+                    C: "(C) Corporation",
+                    D: "(D) Committee"
+                },
+                ans: "B"
+            },
+            {
+                id: 58,
+                question: "58. Which of the following is not a part of the amendment process?",
+                options: {
+                    A: "(A) Introduction of a bill in either house",
+                    B: "(B) Presidential assent",
+                    C: "(C) Judicial review",
+                    D: "(D) Voting by state assemblies"
+                },
+                ans: "C"
+            },
+            {
+                id: 59,
+                question: "59. The 42nd Amendment is significant because it:",
+                options: {
+                    A: "(A) Introduced the basic structure doctrine",
+                    B: "(B) Added the words \"socialist\" and \"secular\" to the Preamble",
+                    C: "(C) Abolished the 5th Schedule",
+                    D: "(D) Extended the term of the Lok Sabha"
+                },
+                ans: "B"
+            },
+            {
+                id: 60,
+                question: "60. Which article states that an amendment to the Constitution shall not be deemed to be a law within the meaning of Article 13?",
+                options: {
+                    A: "(A) Article 14",
+                    B: "(B) Article 368",
+                    C: "(C) Article 367",
+                    D: "(D) Article 370"
+                },
+                ans: "B"
+            },
+            {
+                id: 61,
+                question: "61. The river Brahmaputra originates from which region?",
+                options: {
+                    A: "(A) Western Ghats",
+                    B: "(B) Tibet",
+                    C: "(C) Himalayas",
+                    D: "(D) Deccan Plateau"
+                },
+                ans: "B"
+            },
+            {
+                id: 62,
+                question: "62. Which of the following rivers is a tributary of the Ganges?",
+                options: {
+                    A: "(A) Krishna",
+                    B: "(B) Godavari",
+                    C: "(C) Yamuna",
+                    D: "(D) Narmada"
+                },
+                ans: "C"
+            },
+            {
+                id: 63,
+                question: "63. The Nilgiri Hills are located in which state?",
+                options: {
+                    A: "(A) Kerala",
+                    B: "(B) Tamil Nadu",
+                    C: "(C) Karnataka",
+                    D: "(D) Andhra Pradesh"
+                },
+                ans: "B"
+            },
+            {
+                id: 64,
+                question: "64. Which peak is the second highest in India?",
+                options: {
+                    A: "(A) K2",
+                    B: "(B) Nanga Parbat",
+                    C: "(C) Kangchenjunga",
+                    D: "(D) Makalu"
+                },
+                ans: "C"
+            },
+            {
+                id: 65,
+                question: "65. Which river flows through the Great Indian Desert (Thar Desert)?",
+                options: {
+                    A: "(A) Ghaggar-Hakra",
+                    B: "(B) Sutlej",
+                    C: "(C) Indus",
+                    D: "(D) Ravi"
+                },
+                ans: "A"
+            },
+            {
+                id: 66,
+                question: "66. The major dam Sardar Sarovar is located on which river?",
+                options: {
+                    A: "(A) Narmada",
+                    B: "(B) Tapi",
+                    C: "(C) Mahi",
+                    D: "(D) Godavari"
+                },
+                ans: "A"
+            },
+            {
+                id: 67,
+                question: "67. The Vindhya Range is primarily located in which region of India?",
+                options: {
+                    A: "(A) North",
+                    B: "(B) West",
+                    C: "(C) Central",
+                    D: "(D) South"
+                },
+                ans: "C"
+            },
+            {
+                id: 68,
+                question: "68. Which mountain range is known for its biodiversity and is a UNESCO World Heritage Site?",
+                options: {
+                    A: "(A) Himalayas",
+                    B: "(B) Western Ghats",
+                    C: "(C) Eastern Ghats",
+                    D: "(D) Aravalli"
+                },
+                ans: "B"
+            },
+            {
+                id: 69,
+                question: "69. Which river is known for the largest river delta in the world?",
+                options: {
+                    A: "(A) Godavari",
+                    B: "(B) Ganges",
+                    C: "(C) Brahmaputra",
+                    D: "(D) Mahanadi"
+                },
+                ans: "B"
+            },
+            {
+                id: 70,
+                question: "70. What is the primary source of the river Indus?",
+                options: {
+                    A: "(A) Himalayan glaciers",
+                    B: "(B) Deccan Plateau",
+                    C: "(C) Western Ghats",
+                    D: "(D) Aravalli Range"
+                },
+                ans: "A"
+            },
+            {
+                id: 71,
+                question: "71. Which of the following schemes is being implemented in rural areas which provides an assured employment of 100 days to a willing youth in India ?",
+                options: {
+                    A: "(A) Sampoorna Gramin Rozgar Yojana (SGRY)",
+                    B: "(B) National Rural Employment Programme (NREP)",
+                    C: "(C) Rural Landless Employment Guarantee Programme",
+                    D: "(D) Jawahar Rozgar Yojana (JRY)"
+                },
+                ans: "C"
+            },
+            {
+                id: 72,
+                question: "72. Who amongst the following is the author of the book ‘Doctor Zhivago’ ?",
+                options: {
+                    A: "(A) Maxim Gorky",
+                    B: "(B) Boris Pasternak",
+                    C: "(C) Aldous Huxley",
+                    D: "(D) George Eliot"
+                },
+                ans: "B"
+            },
+            {
+                id: 73,
+                question: "73. Who amongst the following is not a recipient of ‘Bharat Ratna’ ?",
+                options: {
+                    A: "(A) Pt. Ravishankar",
+                    B: "(B) Lata Mangeshkar",
+                    C: "(C) Amitabh Bachchan",
+                    D: "(D) Prof. Amartya Sen"
+                },
+                ans: "C"
+            },
+            {
+                id: 74,
+                question: "74. Ramon Magsaysay Awards are not given in which of the following categories ?",
+                options: {
+                    A: "(A) Government Service",
+                    B: "(B) Community Leadership",
+                    C: "(C) Music",
+                    D: "(D) Public Service"
+                },
+                ans: "C"
+            },
+            {
+                id: 75,
+                question: "75. Which of the following countries is not the member of SAARC ?",
+                options: {
+                    A: "(A) Bhutan",
+                    B: "(B) Maldives",
+                    C: "(C) Sri Lanka",
+                    D: "(D) Surinam"
+                },
+                ans: "D"
+            },
+            {
+                id: 76,
+                question: "76. Which of the following is not an anti inflationary measure of the Government ?",
+                options: {
+                    A: "(A) Strict fiscal discipline",
+                    B: "(B) Rationalization of Excise Duties",
+                    C: "(C) Strengthening Public Distribution System",
+                    D: "(D) Issuing new currency notes/coins"
+                },
+                ans: "C"
+            },
+            {
+                id: 77,
+                question: "77. The headquarters of the World Trade Organization (WTO) is in—",
+                options: {
+                    A: "(A) Vienna",
+                    B: "(B) Geneva",
+                    C: "(C) New York",
+                    D: "(D) Nebraska"
+                },
+                ans: "B"
+            },
+            {
+                id: 78,
+                question: "78. ‘Kyat’ is the monetary unit of—",
+                options: {
+                    A: "(A) North Korea",
+                    B: "(B) Myanmar",
+                    C: "(C) Indonesia",
+                    D: "(D) Mongolia"
+                },
+                ans: "B"
+            },
+            {
+                id: 79,
+                question: "79. Which of the following is the full form of ‘PPP’ ?",
+                options: {
+                    A: "(A) Purchase Price and Power",
+                    B: "(B) Producer Price and Power",
+                    C: "(C) Poverty, Production and Purchases",
+                    D: "(D) Purchasing Power Parity"
+                },
+                ans: "D"
+            },
+            {
+                id: 80,
+                question: "80. Who amongst the following is not a member of G-8 ?",
+                options: {
+                    A: "(A) Australia",
+                    B: "(B) Canada",
+                    C: "(C) Japan",
+                    D: "(D) France"
+                },
+                ans: "A"
+            },
+            {
+                id: 81,
+                question: "81. Summer rains in Australia broadly decreases from",
+                options: {
+                    A: "(A) East to West",
+                    B: "(B) West to East",
+                    C: "(C) North to South",
+                    D: "(D) South to North"
+                },
+                ans: "A"
+            },
+            {
+                id: 82,
+                question: "82. The largest producer of aluminium in the world is",
+                options: {
+                    A: "(A) France",
+                    B: "(B) India",
+                    C: "(C) USA",
+                    D: "(D) Italy"
+                },
+                ans: "C"
+            },
+            {
+                id: 83,
+                question: "83. Variation in duration of day and night is due to\n1. rotation of the Earth on its axis.\n2. revolution of the Earth around the Sun.\n3. inclination of the Earth at an angle of 66½°.\nSelect the correct answer using the codes given below",
+                options: {
+                    A: "(A) 1 and 2",
+                    B: "(B) 2 and 3",
+                    C: "(C) 1 and 3",
+                    D: "(D) All of these"
+                },
+                ans: "A"
+            },
+            {
+                id: 84,
+                question: "84. The Sun shines vertically on the equator",
+                options: {
+                    A: "(A) throughout the year",
+                    B: "(B) for 6 months",
+                    C: "(C) twice a year",
+                    D: "(D) once a year"
+                },
+                ans: "C"
+            },
+            {
+                id: 85,
+                question: "85. Factory farming is the characteristic of",
+                options: {
+                    A: "(A) North-Western North America",
+                    B: "(B) North-Western Europe",
+                    C: "(C) Eastern Europe",
+                    D: "(D) South-East Asia"
+                },
+                ans: "D"
+            },
+            {
+                id: 86,
+                question: "86. The planetary winds that blow from the sub-tropical high pressure belts to the equator are known as",
+                options: {
+                    A: "(A) westerlies",
+                    B: "(B) doldrums",
+                    C: "(C) polar winds",
+                    D: "(D) trade winds"
+                },
+                ans: "D"
+            },
+            {
+                id: 87,
+                question: "87. The point in the orbit of a Moon that is farthest from the Earth and at which the Moon's velocity is at a minimum. It is known as",
+                options: {
+                    A: "(A) aphelion",
+                    B: "(B) apigee",
+                    C: "(C) umbra",
+                    D: "(D) perihelion"
+                },
+                ans: "A"
+            },
+            {
+                id: 88,
+                question: "88. Consider the following statements :\nStatement I Tides are the rise and fall of sea levels caused by the combined effects of the gravitational forces exerted by the Moon and the Sun and the rotation of the Earth.\nStatement II Earth rotates from the West towards the East once in 24 hours with respect to the Sun.\nCodes",
+                options: {
+                    A: "(A) Both the statements are individually true and Statement II is the correct explanation of Statement I",
+                    B: "(B) Both the statements are individually true but Statement II is not the correct explanation of Statement I",
+                    C: "(C) Statement I is true but Statement II is false",
+                    D: "(D) Statement I is false but Statement II is true"
+                },
+                ans: "B"
+            },
+            {
+                id: 89,
+                question: "89. Which one of the following countries has the highest agricultural production in Europe?",
+                options: {
+                    A: "(A) France",
+                    B: "(B) Switzerland",
+                    C: "(C) Denmark",
+                    D: "(D) Germany"
+                },
+                ans: "A"
+            },
+            {
+                id: 90,
+                question: "90. Among the following countries, the only one to have about half of its area under cultivation is",
+                options: {
+                    A: "(A) China",
+                    B: "(B) India",
+                    C: "(C) Japan",
+                    D: "(D) USA"
+                },
+                ans: "B"
+            },
+            {
+                id: 91,
+                question: "91. Lipulekh Pass is located near the trijunction of which countries?",
+                options: {
+                    A: "(A) India, Myanmar and Bangladesh",
+                    B: "(B) India, Nepal and China",
+                    C: "(C) India, Bhutan and China",
+                    D: "(D) China, Bhutan and Nepal"
+                },
+                ans: "B"
+            },
+            {
+                id: 92,
+                question: "92. ‘Indian Air Force Day 2024’ is celebrated on which day?",
+                options: {
+                    A: "(A) October 6",
+                    B: "(B) October 7",
+                    C: "(C) October 8",
+                    D: "(D) October 9"
+                },
+                ans: "C"
+            },
+            {
+                id: 93,
+                question: "93. Kawal Tiger Reserve is located in which state?",
+                options: {
+                    A: "(A) Madhya Pradesh",
+                    B: "(B) Maharashtra",
+                    C: "(C) Karnataka",
+                    D: "(D) Telangana"
+                },
+                ans: "D"
+            },
+            {
+                id: 94,
+                question: "94. Taurus Missile is jointly developed by which countries?",
+                options: {
+                    A: "(A) Russia and China",
+                    B: "(B) Myanmar and Nepal",
+                    C: "(C) France and Australia",
+                    D: "(D) Germany and Sweden"
+                },
+                ans: "D"
+            },
+            {
+                id: 95,
+                question: "95. Bathukamma festival is mainly celebrated in which state?",
+                options: {
+                    A: "(A) Telangana",
+                    B: "(B) Karnataka",
+                    C: "(C) Maharashtra",
+                    D: "(D) Kerala"
+                },
+                ans: "A"
+            },
+            {
+                id: 96,
+                question: "96. Vat Phou, a UNESCO World Heritage Site, is located in which country?",
+                options: {
+                    A: "(A) Thailand",
+                    B: "(B) Vietnam",
+                    C: "(C) Laos",
+                    D: "(D) Cambodia"
+                },
+                ans: "C"
+            },
+            {
+                id: 97,
+                question: "97. iDEX is a scheme of which ministry?",
+                options: {
+                    A: "(A) Ministry of Home Affairs",
+                    B: "(B) Ministry of Agriculture",
+                    C: "(C) Ministry of Defence",
+                    D: "(D) Ministry of Science and Technology"
+                },
+                ans: "C"
+            },
+            {
+                id: 98,
+                question: "98. Which country hosted 19th International Conference of Drug Regulatory Authorities (ICDRA)?",
+                options: {
+                    A: "(A) India",
+                    B: "(B) Russia",
+                    C: "(C) China",
+                    D: "(D) Australia"
+                },
+                ans: "A"
+            },
+            {
+                id: 99,
+                question: "99. The Indian Navy’s second Very Low Frequency radar station is inaugurated in which state?",
+                options: {
+                    A: "(A) Maharashtra",
+                    B: "(B) Telangana",
+                    C: "(C) Gujarat",
+                    D: "(D) Kerala"
+                },
+                ans: "B"
+            },
+            {
+                id: 100,
+                question: "100. Where was the 75th International Astronautical Congress (IAC) held?",
+                options: {
+                    A: "(A) London, UK",
+                    B: "(B) Milan, Italy",
+                    C: "(C) Paris, France",
+                    D: "(D) New Delhi, India"
+                },
+                ans: "B"
+            }
+        ];
+
+        // Application State
+        let currentIndex = 0;
+        let userAnswers = {}; // Map of index -> selected option ('A', 'B', 'C', 'D')
+
+        // DOM Elements
+        const questionTextEl = document.getElementById('question-text');
+        const optionsContainerEl = document.getElementById('options-container');
+        const answerBoxEl = document.getElementById('answer-box');
+        const answerHeadingEl = document.getElementById('answer-heading');
+        const answerDetailEl = document.getElementById('answer-detail');
+        const answerIconEl = document.getElementById('answer-icon');
+        const currentQNumEl = document.getElementById('current-q-num');
+        const progressBarEl = document.getElementById('progress-bar');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const scoreCounterEl = document.getElementById('score-counter');
+        const attemptedCounterEl = document.getElementById('attempted-counter');
+        const statusBadgeEl = document.getElementById('status-badge');
+        const gridModalEl = document.getElementById('grid-modal');
+        const gridButtonsContainer = document.getElementById('grid-buttons-container');
+
+        // Initialize App
+        window.addEventListener('DOMContentLoaded', () => {
+            renderQuestion();
+            generateGridButtons();
+        });
+
+        function renderQuestion() {
+            const q = questions[currentIndex];
+            currentQNumEl.textContent = currentIndex + 1;
+            
+            // Update Progress Bar
+            const progressPercent = ((currentIndex + 1) / questions.length) * 100;
+            progressBarEl.style.width = `${progressPercent}%`;
+
+            // Display Question
+            questionTextEl.textContent = q.question;
+
+            // Render Options
+            optionsContainerEl.innerHTML = '';
+            const selectedOpt = userAnswers[currentIndex];
+
+            ['A', 'B', 'C', 'D'].forEach(optKey => {
+                const optionText = q.options[optKey];
+                const isSelected = selectedOpt === optKey;
+                
+                const card = document.createElement('label');
+                card.className = `option-card border rounded-xl p-4 flex items-center gap-3 cursor-pointer transition select-none ${
+                    isSelected ? 'border-blue-500 bg-blue-50/60 shadow-sm' : 'border-slate-200 bg-slate-50/50 hover:bg-slate-100/80 hover:border-slate-300'
+                }`;
+
+                card.innerHTML = `
+                    <input type="checkbox" name="quiz-option" value="${optKey}" ${isSelected ? 'checked' : ''} 
+                           onclick="handleOptionSelect('${optKey}')"
+                           class="w-5 h-5 text-blue-600 rounded border-slate-300 focus:ring-blue-500 cursor-pointer accent-blue-600">
+                    <span class="text-sm sm:text-base font-medium text-slate-800 flex-grow">${optionText}</span>
+                `;
+
+                optionsContainerEl.appendChild(card);
+            });
+
+            // Update Status Badge and Answer Revelation
+            if (selectedOpt) {
+                const isCorrect = selectedOpt === q.ans;
+                statusBadgeEl.classList.remove('hidden');
+                if (isCorrect) {
+                    statusBadgeEl.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300';
+                    statusBadgeEl.innerHTML = '<i class="fa-solid fa-check mr-1"></i> Correct';
+                } else {
+                    statusBadgeEl.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 border border-rose-300';
+                    statusBadgeEl.innerHTML = '<i class="fa-solid fa-xmark mr-1"></i> Incorrect';
+                }
+
+                // Show Hidden Answer Box
+                answerBoxEl.classList.remove('hidden');
+                if (isCorrect) {
+                    answerBoxEl.className = 'mt-6 p-4 sm:p-5 rounded-xl border bg-emerald-50 border-emerald-300 text-emerald-900 transition-all duration-300';
+                    answerIconEl.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600"></i>';
+                    answerHeadingEl.textContent = 'Correct Answer Identified!';
+                    answerDetailEl.innerHTML = `Your selection <strong>(${selectedOpt})</strong> is correct. <br><span class="text-xs text-emerald-700 mt-1 block">Correct Option: <strong>Ans(${q.ans}) - ${q.options[q.ans]}</strong></span>`;
+                } else {
+                    answerBoxEl.className = 'mt-6 p-4 sm:p-5 rounded-xl border bg-rose-50 border-rose-300 text-rose-900 transition-all duration-300';
+                    answerIconEl.innerHTML = '<i class="fa-solid fa-circle-xmark text-rose-600"></i>';
+                    answerHeadingEl.textContent = 'Incorrect Selection';
+                    answerDetailEl.innerHTML = `Your selection <strong>(${selectedOpt})</strong> is incorrect.<br><span class="text-xs text-slate-800 font-semibold mt-1 block">Correct Answer: <span class="bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded border border-emerald-300">Ans (${q.ans}) : ${q.options[q.ans]}</span></span>`;
+                }
+            } else {
+                statusBadgeEl.classList.add('hidden');
+                answerBoxEl.classList.add('hidden');
+            }
+
+            // Button state
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === questions.length - 1;
+
+            updateScoreStats();
+            updateGridButtonsState();
+        }
+
+        // Handle Option Selection
+        function handleOptionSelect(optKey) {
+            // Save answer
+            userAnswers[currentIndex] = optKey;
+            renderQuestion();
+        }
+
+        // Reset Current Question Selection
+        function resetCurrentQuestion() {
+            delete userAnswers[currentIndex];
+            renderQuestion();
+        }
+
+        // Navigation Functions
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < questions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Update Score Statistics
+        function updateScoreStats() {
+            let correctCount = 0;
+            const attemptedIndices = Object.keys(userAnswers);
+            
+            attemptedIndices.forEach(idx => {
+                if (userAnswers[idx] === questions[idx].ans) {
+                    correctCount++;
+                }
+            });
+
+            scoreCounterEl.textContent = correctCount;
+            attemptedCounterEl.textContent = attemptedIndices.length;
+        }
+
+        // Question Jump Grid Logic
+        function generateGridButtons() {
+            gridButtonsContainer.innerHTML = '';
+            questions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `grid-btn-${idx}`;
+                btn.textContent = idx + 1;
+                btn.onclick = () => {
+                    currentIndex = idx;
+                    renderQuestion();
+                    toggleGridModal();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                };
+                gridButtonsContainer.appendChild(btn);
+            });
+            updateGridButtonsState();
+        }
+
+        function updateGridButtonsState() {
+            questions.forEach((q, idx) => {
+                const btn = document.getElementById(`grid-btn-${idx}`);
+                if (!btn) return;
+                
+                const userAns = userAnswers[idx];
+                let baseStyle = "w-full py-2 text-xs font-bold rounded-lg border transition flex items-center justify-center ";
+                
+                if (idx === currentIndex) {
+                    baseStyle += "ring-2 ring-blue-600 ring-offset-1 ";
+                }
+
+                if (userAns) {
+                    if (userAns === q.ans) {
+                        btn.className = baseStyle + "bg-emerald-500 text-white border-emerald-600";
+                    } else {
+                        btn.className = baseStyle + "bg-rose-500 text-white border-rose-600";
+                    }
+                } else {
+                    btn.className = baseStyle + "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200";
+                }
+            });
+        }
+
+        function toggleGridModal() {
+            gridModalEl.classList.toggle('hidden');
+        }
+
+        function clearAllAnswers() {
+            if (confirm("Are you sure you want to clear all your answers?")) {
+                userAnswers = {};
+                renderQuestion();
+                toggleGridModal();
+            }
+        }
+    </script>
+</body>
+</html>
